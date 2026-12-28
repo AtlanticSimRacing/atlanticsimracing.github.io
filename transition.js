@@ -71,3 +71,11 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
   addEventListener('resize', function () { if (innerWidth > 700) set(false); });
 })();
+
+/* footer: size the checker squares so exactly 4 rows fit the top section */
+(function () {
+  var b = document.querySelector('.ft-band'); if (!b) return;
+  var f = function () { b.style.setProperty('--sq', (b.offsetHeight / 4) + 'px'); };
+  f(); addEventListener('resize', f); addEventListener('load', f);
+  if (window.ResizeObserver) new ResizeObserver(f).observe(b);
+})();
