@@ -1586,15 +1586,16 @@ main.about-us{overflow-x:clip}
 
 /* ===== footer ===== */
 .foot.ft{position:relative;text-align:left;padding:0;border-top:1px solid var(--line);background:#06070a;overflow:hidden;font-size:15px}
-.foot.ft:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
-  background:repeating-conic-gradient(rgba(255,255,255,.035) 0 25%,transparent 0 50%) 0 0/108px 108px;
-  -webkit-mask-image:linear-gradient(90deg,#000 0,transparent 24%,transparent 76%,#000 100%);mask-image:linear-gradient(90deg,#000 0,transparent 24%,transparent 76%,#000 100%)}
+.ft-band{position:relative;background:repeating-conic-gradient(rgba(255,255,255,.065) 0 25%,transparent 0 50%) 50% 0/270px 270px}
+.ft-band .ft-in{padding-bottom:0}
+.ft-band .ft-top{padding-bottom:clamp(28px,4vw,40px)}
+.ft-low.ft-in{padding-top:0}
 .ft-in{position:relative;max-width:1260px;margin:0 auto;padding:clamp(40px,6vw,64px) clamp(20px,4vw,40px) clamp(32px,4vw,44px)}
 .ft-top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,2.6fr);gap:clamp(28px,5vw,64px);padding-bottom:clamp(28px,4vw,40px);border-bottom:1px solid var(--line)}
 .ft-brand img{height:44px;width:auto;display:block;margin-bottom:18px}
-.ft-brand p{margin:0;max-width:340px;color:#aeb4bd;line-height:1.6;font-size:15px}
+.ft-brand p{margin:0;max-width:430px;color:#aeb4bd;line-height:1.6;font-size:15px}
 .ft-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
-.ft-col h3{margin:0 0 16px;font-family:var(--font-ui);font-size:14px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#fff}
+.ft-col h3{margin:0 0 16px;font-family:var(--font);font-size:15px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#fff}
 .ft-col a{display:block;margin:0 0 13px;color:#aeb4bd;text-decoration:none;line-height:1.35;transition:color .2s}
 .ft-col a:hover{color:var(--cyan)}
 .ft-legal{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;padding:28px 0 0}
@@ -1604,4 +1605,4 @@ main.about-us{overflow-x:clip}
 .ft-fine{margin:22px auto 0;max-width:760px;padding-top:22px;border-top:1px solid var(--line);text-align:center;color:#7d848e;font-size:12.5px;line-height:1.6}
 @media (max-width:900px){.ft-top{grid-template-columns:1fr}.ft-cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px}}
 @media (max-width:420px){.ft-brand img{height:38px}}
-@media (max-width:900px){.foot.ft:before{opacity:.22}}
+
