@@ -15,7 +15,7 @@
 <meta name="description" content="About the Atlantic Sim Racing League (ASRL): who we are, and the partners who help make it possible.">
 <meta name="theme-color" content="#05070b">
 <link rel="preload" href="fonts/Eurostile-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261228a">
+<link rel="stylesheet" href="styles.css?v=20261228c">
 <script>try{if(sessionStorage.getItem("asr_pt")){sessionStorage.removeItem("asr_pt");document.documentElement.classList.add("pt-in")}}catch(e){}</script>
 </head>
 <body class="page-contact page-about">
@@ -60,20 +60,20 @@
       <p class="lead">The Atlantic Sim Racing League started in May 2026 as a result of PEI Sim Racing, a startup to get local drivers on the virtual track together. Since then, it has transformed into a virtual home for sim racers from all across Atlantic Canada and beyond.</p>
       <p class="lead">Hosted on iRacing and Assetto Corsa, broadcasted live to YouTube.</p>
     </section>
-    <section id="pillars" class="ab-sec">
-      <h2 class="big ab-h">Our Pillars</h2>
-      <p class="lead sp-lead">Three ideas shape everything we do in the ASRL.</p>
+    <section id="values" class="ab-sec">
+      <h2 class="big ab-h">Our Values</h2>
+      <p class="lead sp-lead">Our mission is simple, bring clean, fast and fun racing to the local stage</p>
       <div class="pl-grid">
-        <article class="pl-card"><span class="pl-no">01</span><span class="pl-ic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.500-7-10V6z"/><path d="M8.500 12l2.500 2.500 4.500-5"/></svg></span><h3>Clean</h3><p class="pl-tag">Race clean, race smart.</p><p>Leave room, think a few corners ahead and respect the driver next to you. Good sportsmanship is what makes hard racing possible.</p></article>
-        <article class="pl-card"><span class="pl-no">02</span><span class="pl-ic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 13l3.500-3.500M9.500 2.500h5M12 2.500V5"/></svg></span><h3>Fast</h3><p class="pl-tag">Find your next tenth.</p><p>Whether you are chasing the last tenth of a second or turning your very first laps, we help every driver get quicker, one session at a time.</p></article>
-        <article class="pl-card"><span class="pl-no">03</span><span class="pl-ic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 14.500c1 1.500 2.300 2.200 4 2.200s3-.7 4-2.200"/><path d="M9 9.500h.01M15 9.500h.01" stroke-width="2.600"/></svg></span><h3>Fun</h3><p class="pl-tag">Local rivals, open arms.</p><p>Close competition between neighbours in a friendly, welcoming league where everyone, from veteran to newcomer, belongs on the grid.</p></article>
+        <article class="pl-card"><span class="pl-no">01</span><h3>Clean</h3><p>Leave room, think a few corners ahead and respect the driver next to you. Good sportsmanship is what makes hard racing possible.</p></article>
+        <article class="pl-card"><span class="pl-no">02</span><h3>Fast</h3><p>Whether you are chasing the last tenth of a second or turning your very first laps, we help every driver get quicker, one session at a time.</p></article>
+        <article class="pl-card"><span class="pl-no">03</span><h3>Fun</h3><p>Close competition between neighbours in a friendly, welcoming league where everyone, from veteran to newcomer, belongs on the grid.</p></article>
       </div>
     </section>
     <section id="partners" class="ab-sec">
       <h2 class="big ab-h">Partners</h2>
       <p class="lead sp-lead">The partners who help make Atlantic Sim Racing possible.</p>
         
-    <div class="sp-grid">
+    <div class="pm" id="pm"><div class="sp-grid" id="pmTrack">
       <article class="sp-card" id="sp-gerard">
         <button class="sp-btn" type="button" aria-expanded="false" aria-controls="sp-gerard-d" aria-label="Gerard Silva">
           <img src="sponsor-gerard.png" alt="Gerard Silva" loading="lazy">
@@ -164,7 +164,7 @@
           <a class="btn primary sp-link" href="https://gofastracing.org/" target="_blank" rel="noopener">Visit GoFast Racing</a>
         </div></div>
       </article>
-    </div>
+    </div></div>
     </section>
     <section id="crew" class="ab-sec">
       <h2 class="big ab-h">Meet the Pit Crew</h2>
@@ -186,6 +186,11 @@
 </footer>
 
 <script>
+(function(){var t=document.getElementById('pmTrack');if(!t)return;
+  [].slice.call(t.children).forEach(function(c){var k=c.cloneNode(true);k.removeAttribute('id');k.setAttribute('aria-hidden','true');k.classList.add('pm-clone');
+    [].forEach.call(k.querySelectorAll('[id]'),function(n){n.removeAttribute('id')});[].forEach.call(k.querySelectorAll('[aria-controls]'),function(n){n.removeAttribute('aria-controls')});
+    [].forEach.call(k.querySelectorAll('button,a'),function(n){n.tabIndex=-1});t.appendChild(k)});
+  document.addEventListener('click',function(e){if(!e.target.closest('.sp-card'))document.querySelectorAll('.sp-card.open').forEach(function(o){o.classList.remove('open');o.querySelector('.sp-btn').setAttribute('aria-expanded','false')})})})();
 document.querySelectorAll('.sp-btn').forEach(function(b){b.addEventListener('click',function(){
   var c=b.closest('.sp-card'),open=!c.classList.contains('open');
   document.querySelectorAll('.sp-card.open').forEach(function(o){o.classList.remove('open');o.querySelector('.sp-btn').setAttribute('aria-expanded','false')});

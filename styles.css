@@ -1539,3 +1539,27 @@ html.resume video#scene{visibility:hidden}
 .pl-card p{margin:0;font-size:1rem;line-height:1.65;color:#aeb7c3}
 .pl-card .pl-tag+p{color:#c4ccd6}
 @media(max-width:900px){.pl-grid{grid-template-columns:1fr}}
+
+/* about: eyebrow matches the home page's blue titles */
+.about-us .ab-eyebrow{font-size:clamp(16px,1.6vw,21px);margin-bottom:18px}
+/* values: number badge replaces the icon */
+.pl-no{position:static;display:grid;place-items:center;width:56px;height:56px;border-radius:16px;background:rgba(56,206,252,.12);color:var(--cyan);margin-bottom:18px;font-size:19px;letter-spacing:.06em}
+.pl-card h3{margin:0 0 12px}
+/* partners: one-row auto-scrolling carousel; hover pauses it and opens the card's description */
+#partners .pm{position:relative;margin-top:clamp(22px,3vw,32px);overflow-x:clip;overflow-y:visible;padding-bottom:6px}
+#partners .pm:before,#partners .pm:after{content:"";position:absolute;top:0;bottom:0;width:clamp(30px,6vw,80px);z-index:3;pointer-events:none}
+#partners .pm:before{left:0;background:linear-gradient(90deg,var(--bg),transparent)}
+#partners .pm:after{right:0;background:linear-gradient(-90deg,var(--bg),transparent)}
+#partners .sp-grid{display:flex;grid-template-columns:none;gap:0;width:max-content;max-width:none;margin:0;align-items:flex-start;animation:pmScroll 55s linear infinite}
+#partners .sp-card{position:relative;flex:0 0 249px;width:249px;margin-right:18px}
+#partners .pm:hover .sp-grid,#partners .pm:focus-within .sp-grid,#partners .pm:has(.sp-card.open) .sp-grid{animation-play-state:paused}
+@keyframes pmScroll{to{transform:translateX(-50%)}}
+#partners .sp-drop{position:absolute;left:0;right:0;top:calc(100% + 10px);z-index:6;display:block;grid-template-rows:none;opacity:0;visibility:hidden;transform:translateY(-6px);pointer-events:none;transition:opacity .25s ease,transform .3s ease,visibility 0s linear .3s}
+#partners .sp-card:hover .sp-drop,#partners .sp-card:focus-within .sp-drop,#partners .sp-card.open .sp-drop{opacity:1;visibility:visible;transform:none;pointer-events:auto;transition:opacity .3s ease,transform .35s cubic-bezier(.22,1,.36,1),visibility 0s}
+#partners .sp-in{overflow:visible;padding:16px 16px 14px;border-radius:18px;border:1px solid rgba(56,206,252,.5);background:#0b0e13;box-shadow:0 18px 40px rgba(0,0,0,.65),0 0 24px rgba(56,206,252,.18)}
+#partners .sp-in h2{margin:0 0 6px;font-size:17px}
+#partners .sp-in p{font-size:14px;line-height:1.55;margin:0 0 12px}
+#partners .sp-link{margin:0;font-size:13px;padding:10px 18px}
+@media(prefers-reduced-motion:reduce){#partners .pm{overflow-x:auto}#partners .sp-grid{animation:none}#partners .pm-clone{display:none}}
+@media(max-width:820px){#partners .sp-grid{max-width:none;margin:0}#partners .sp-card{flex-basis:220px;width:220px}}
+#values .sp-lead{max-width:none}
