@@ -1563,3 +1563,7 @@ html.resume video#scene{visibility:hidden}
 @media(prefers-reduced-motion:reduce){#partners .pm{overflow-x:auto}#partners .sp-grid{animation:none}#partners .pm-clone{display:none}}
 @media(max-width:820px){#partners .sp-grid{max-width:none;margin:0}#partners .sp-card{flex-basis:220px;width:220px}}
 #values .sp-lead{max-width:none}
+/* values sit close to the intro */
+#values.ab-sec{margin-top:clamp(18px,2.5vw,28px)}
+#values .sp-lead{margin-top:0}
+#values .pl-grid{margin-top:clamp(16px,2vw,22px)}
