@@ -1565,3 +1565,16 @@ main.about-us{overflow-x:clip}
 #values.ab-sec{margin-top:clamp(18px,2.5vw,28px)}
 #values .sp-lead{margin-top:0}
 #values .pl-grid{margin-top:clamp(16px,2vw,22px)}
+
+/* partners: hover shows only the link button (no layout shift); clicking a partner opens the full description */
+#partners .sp-card.hov .sp-drop{grid-template-rows:0fr}
+#partners .sp-card.open .sp-drop{grid-template-rows:1fr}
+#partners .sp-grid{padding-bottom:70px}
+#partners .sp-card>.sp-link{position:absolute;left:0;top:calc(100% + 6px);margin:0;font-size:13px;padding:11px 20px;z-index:2;opacity:0;visibility:hidden;transform:translateY(-6px);pointer-events:none;transition:opacity .25s ease,transform .3s cubic-bezier(.22,1,.36,1),visibility 0s linear .3s}
+#partners .sp-card>.sp-link:before{content:"";position:absolute;left:-6px;right:-6px;top:-14px;height:14px}
+#partners .sp-card.hov>.sp-link,#partners .sp-card.open>.sp-link{opacity:1;visibility:visible;transform:none;pointer-events:auto;transition:opacity .3s ease,transform .35s cubic-bezier(.22,1,.36,1),visibility 0s}
+#partners .sp-card.open>.sp-link{position:relative;top:auto;left:auto;align-self:flex-start;margin-top:12px;font-size:14px}
+#partners .sp-card.open>.sp-link:before{display:none}
+#crew.ab-sec{margin-top:clamp(8px,2vw,24px)}
+@media(prefers-reduced-motion:reduce){#partners .sp-card>.sp-link{transition:none}}
+#partners .sp-card{position:relative}

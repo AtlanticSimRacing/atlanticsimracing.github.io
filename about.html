@@ -15,7 +15,7 @@
 <meta name="description" content="About the Atlantic Sim Racing League (ASRL): who we are, and the partners who help make it possible.">
 <meta name="theme-color" content="#05070b">
 <link rel="preload" href="fonts/Eurostile-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261228f">
+<link rel="stylesheet" href="styles.css?v=20261228h">
 <script>try{if(sessionStorage.getItem("asr_pt")){sessionStorage.removeItem("asr_pt");document.documentElement.classList.add("pt-in")}}catch(e){}</script>
 </head>
 <body class="page-contact page-about">
@@ -54,11 +54,16 @@
 
 <main class="contact sponsors about-us">
   <div class="wrap">
-    <p class="eyebrow ab-eyebrow">About Us</p>
     <section id="what" class="ab-sec ab-what">
+     <div class="about-grid">
+      <div class="about-txt">
+      <p class="eyebrow ab-eyebrow">About Us</p>
       <h1 class="big ab-h">Atlantic Canada’s Home for Virtual Motorsport</h1>
       <p class="lead">The Atlantic Sim Racing League started in May 2026 as a result of PEI Sim Racing, a startup to get local drivers on the virtual track together. Since then, it has transformed into a virtual home for sim racers from all across Atlantic Canada and beyond.</p>
       <p class="lead">The ASRL hosts weekly multi class race sessions on iRacing for league members to get on track together and compete no matter what level of driver you are. Races are held on Friday nights and are broadcasted live to YouTube.</p>
+          </div>
+      <figure class="about-pic" id="aboutMap" role="img" aria-label="Holographic map of Atlantic Canada"><canvas></canvas></figure>
+     </div>
     </section>
     <section id="values" class="ab-sec">
       <p class="lead sp-lead">Our mission is simple, bring clean, fast and fun racing to the local stage</p>
@@ -186,6 +191,7 @@
 
 <script>
 (function(){var pm=document.getElementById('pm'),t=document.getElementById('pmTrack');if(!pm||!t)return;
+  [].forEach.call(t.querySelectorAll('.sp-card'),function(c){var l=c.querySelector('.sp-link');if(l)c.appendChild(l)});
   var set=[].slice.call(t.children);
   for(var n=0;n<2;n++)set.forEach(function(c){var k=c.cloneNode(true);k.removeAttribute('id');k.setAttribute('aria-hidden','true');k.classList.add('pm-clone');
     [].forEach.call(k.querySelectorAll('[id]'),function(x){x.removeAttribute('id')});[].forEach.call(k.querySelectorAll('[aria-controls]'),function(x){x.removeAttribute('aria-controls')});
@@ -227,6 +233,8 @@ document.querySelectorAll('.sp-btn').forEach(function(b){b.addEventListener('cli
 })});
 document.getElementById('year').textContent=new Date().getFullYear();
 </script>
+<script src="globe-data.js?v=20261218a" defer></script>
+<script src="about-map.js?v=20261223a" defer></script>
 <script src="transition.js?v=20261221j" defer></script>
 </body>
 </html>
