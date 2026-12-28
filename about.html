@@ -15,7 +15,7 @@
 <meta name="description" content="About the Atlantic Sim Racing League (ASRL): who we are, and the partners who help make it possible.">
 <meta name="theme-color" content="#05070b">
 <link rel="preload" href="fonts/Eurostile-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261228d">
+<link rel="stylesheet" href="styles.css?v=20261228f">
 <script>try{if(sessionStorage.getItem("asr_pt")){sessionStorage.removeItem("asr_pt");document.documentElement.classList.add("pt-in")}}catch(e){}</script>
 </head>
 <body class="page-contact page-about">
@@ -185,11 +185,32 @@
 </footer>
 
 <script>
-(function(){var t=document.getElementById('pmTrack');if(!t)return;
+(function(){var pm=document.getElementById('pm'),t=document.getElementById('pmTrack');if(!pm||!t)return;
   [].slice.call(t.children).forEach(function(c){var k=c.cloneNode(true);k.removeAttribute('id');k.setAttribute('aria-hidden','true');k.classList.add('pm-clone');
     [].forEach.call(k.querySelectorAll('[id]'),function(n){n.removeAttribute('id')});[].forEach.call(k.querySelectorAll('[aria-controls]'),function(n){n.removeAttribute('aria-controls')});
     [].forEach.call(k.querySelectorAll('button,a'),function(n){n.tabIndex=-1});t.appendChild(k)});
-  document.addEventListener('click',function(e){if(!e.target.closest('.sp-card'))document.querySelectorAll('.sp-card.open').forEach(function(o){o.classList.remove('open');o.querySelector('.sp-btn').setAttribute('aria-expanded','false')})})})();
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,W=0,pos=0,last=0,hold=0,over=false,drag=null,moved=false,SPEED=48;
+  function half(){W=t.scrollWidth/2}
+  function wrap(){if(!W)return;if(pm.scrollLeft>=W)pm.scrollLeft-=W;else if(pm.scrollLeft<=0)pm.scrollLeft+=W;pos=pm.scrollLeft}
+  function fully(c){var r=c.getBoundingClientRect();return r.left>=0&&r.right<=document.documentElement.clientWidth}
+  function busy(){return over||drag||document.querySelector('#pm .sp-card.open')||performance.now()<hold}
+  function tick(n){var dt=Math.min(64,n-last)/1000;last=n;
+    if(!reduce&&!busy()){pos+=SPEED*dt;if(W&&pos>=W)pos-=W;pm.scrollLeft=pos}
+    requestAnimationFrame(tick)}
+  window.addEventListener('load',function(){half();pm.scrollLeft=0;pos=0});window.addEventListener('resize',half);half();
+  pm.addEventListener('scroll',function(){if(Math.abs(pm.scrollLeft-pos)>1.5){hold=performance.now()+2200;wrap()}},{passive:true});
+  ['wheel','touchstart'].forEach(function(e){pm.addEventListener(e,function(){hold=performance.now()+2200},{passive:true})});
+  pm.addEventListener('mouseenter',function(){over=true});
+  pm.addEventListener('mouseleave',function(){over=false;hold=performance.now()+600;[].forEach.call(pm.querySelectorAll('.sp-card.hov'),function(c){c.classList.remove('hov')})});
+  [].forEach.call(t.children,function(c){
+    c.addEventListener('mouseenter',function(){if(drag)return;[].forEach.call(pm.querySelectorAll('.sp-card.hov'),function(o){o.classList.remove('hov')});if(fully(c))c.classList.add('hov')});
+    c.addEventListener('mouseleave',function(){c.classList.remove('hov')})});
+  pm.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'||e.button!==0)return;drag={x:e.clientX,s:pm.scrollLeft};moved=false});
+  window.addEventListener('pointermove',function(e){if(!drag)return;var d=e.clientX-drag.x;if(!moved&&Math.abs(d)>5){moved=true;pm.classList.add('dragging');[].forEach.call(pm.querySelectorAll('.sp-card.hov'),function(o){o.classList.remove('hov')})}if(moved){pm.scrollLeft=drag.s-d;pos=pm.scrollLeft;wrap()}});
+  window.addEventListener('pointerup',function(){if(!drag)return;drag=null;pm.classList.remove('dragging');hold=performance.now()+1200});
+  pm.addEventListener('click',function(e){if(moved){e.stopPropagation();e.preventDefault();moved=false}},true);
+  document.addEventListener('click',function(e){if(!e.target.closest('.sp-card'))document.querySelectorAll('.sp-card.open').forEach(function(o){o.classList.remove('open');o.querySelector('.sp-btn').setAttribute('aria-expanded','false')})});
+  requestAnimationFrame(function(n){last=n;tick(n)})})();
 document.querySelectorAll('.sp-btn').forEach(function(b){b.addEventListener('click',function(){
   var c=b.closest('.sp-card'),open=!c.classList.contains('open');
   document.querySelectorAll('.sp-card.open').forEach(function(o){o.classList.remove('open');o.querySelector('.sp-btn').setAttribute('aria-expanded','false')});
