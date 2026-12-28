@@ -1611,3 +1611,13 @@ main.about-us{overflow-x:clip}
 @media (min-width:901px){.ft-band{min-height:0}}
 .ft-band .ft-in{padding-top:clamp(36px,4.5vw,52px)}
 .ft-band .ft-top{padding-bottom:clamp(36px,4.5vw,52px);align-content:center}
+
+/* media */
+.md-grid{display:grid;grid-template-columns:minmax(0,520px);justify-content:center}
+.md-card{display:flex;flex-direction:column;align-items:center;text-align:center;padding:34px 28px;border-radius:22px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:inherit;text-decoration:none;transition:border-color .25s,box-shadow .3s,transform .25s,background .25s}
+.md-card:hover{border-color:var(--cyan);background:rgba(56,206,252,.09);box-shadow:0 0 0 1px var(--cyan),0 0 34px rgba(56,206,252,.35);transform:translateY(-3px)}
+.md-ic{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:var(--cyan);color:#001018;margin-bottom:16px}
+.md-src{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+.md-card h3{margin:10px 0 8px;font-family:"Eurostile",sans-serif;font-weight:900;font-size:1.4rem;color:#fff}
+.md-card p{margin:0 0 20px;color:#aeb4bd}
+.md-btn{pointer-events:none}
