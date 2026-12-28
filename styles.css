@@ -1524,3 +1524,18 @@ html.resume video#scene{visibility:hidden}
 @media(min-width:701px){.hc-card[aria-expanded=true] .hc-d>span{min-height:calc(13.5px*1.6*5)}}
 .hc-card{will-change:auto;transition:border-color .35s,background .35s,box-shadow .45s}
 @media(prefers-reduced-motion:reduce){.hc-d,.hc-d>span,.hc-card{transition:none!important}}
+
+/* home About: Learn More sits a little higher, with a Partners button beside it */
+#about .ab-more{margin-top:8px;display:flex;flex-wrap:wrap;gap:14px}
+/* about page: small blue title, then pillars */
+.about-us .ab-eyebrow{margin:0 0 14px}
+.pl-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:clamp(22px,3vw,32px)}
+.pl-card{position:relative;padding:30px 26px 28px;border-radius:22px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(56,206,252,.06),rgba(255,255,255,.02));overflow:hidden;transition:border-color .3s,box-shadow .35s,transform .3s}
+.pl-card:hover{border-color:rgba(56,206,252,.6);box-shadow:0 0 30px rgba(56,206,252,.22);transform:translateY(-3px)}
+.pl-no{position:absolute;right:22px;top:20px;font-family:"Eurostile",sans-serif;font-weight:900;font-size:13px;letter-spacing:.2em;color:rgba(255,255,255,.28)}
+.pl-ic{display:grid;place-items:center;width:56px;height:56px;border-radius:16px;background:rgba(56,206,252,.12);color:var(--cyan);margin-bottom:18px}
+.pl-card h3{margin:0 0 6px;font-family:"Eurostile",sans-serif;font-weight:900;font-size:clamp(1.7rem,2.6vw,2.2rem);line-height:1.05;color:#fff}
+.pl-card .pl-tag{margin:0 0 12px;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan)}
+.pl-card p{margin:0;font-size:1rem;line-height:1.65;color:#aeb7c3}
+.pl-card .pl-tag+p{color:#c4ccd6}
+@media(max-width:900px){.pl-grid{grid-template-columns:1fr}}
