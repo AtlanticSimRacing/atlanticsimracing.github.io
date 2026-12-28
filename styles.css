@@ -1608,3 +1608,6 @@ main.about-us{overflow-x:clip}
 
 @media (min-width:901px){.ft-band{min-height:432px}}
 .ft-band{display:flex}.ft-band .ft-in{width:100%;display:flex;flex-direction:column}.ft-band .ft-top{flex:1;align-content:start}
+@media (min-width:901px){.ft-band{min-height:0}}
+.ft-band .ft-in{padding-top:clamp(36px,4.5vw,52px)}
+.ft-band .ft-top{padding-bottom:clamp(36px,4.5vw,52px);align-content:center}
