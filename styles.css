@@ -1651,3 +1651,4 @@ main.about-us{overflow-x:clip}
 .faq-a p{margin:0;padding:0 24px 22px;color:#aeb4bd;line-height:1.65;opacity:0;transition:opacity .35s ease}
 .faq-item.open .faq-a p{opacity:1;transition-delay:.12s}
 .faq-a a{color:var(--cyan)}
+.backhome{text-align:center}
