@@ -1652,3 +1652,4 @@ main.about-us{overflow-x:clip}
 .faq-item.open .faq-a p{opacity:1;transition-delay:.12s}
 .faq-a a{color:var(--cyan)}
 .backhome{text-align:center}
+@media (min-width:700px){.faq-sec .sp-lead{max-width:none;white-space:nowrap}}
