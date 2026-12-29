@@ -1653,3 +1653,4 @@ main.about-us{overflow-x:clip}
 .faq-a a{color:var(--cyan)}
 .backhome{text-align:center}
 @media (min-width:700px){.faq-sec .sp-lead{max-width:none;white-space:nowrap}}
+.backhome{text-align:left;margin-left:calc((100% - 100vw)/2 + clamp(20px,4.2vw,60px))}
