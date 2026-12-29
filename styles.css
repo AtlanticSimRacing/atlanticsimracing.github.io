@@ -1655,3 +1655,8 @@ main.about-us{overflow-x:clip}
 @media (min-width:700px){.faq-sec .sp-lead{max-width:none;white-space:nowrap}}
 .backhome{text-align:left;margin-left:calc((100% - 100vw)/2 + clamp(20px,4.2vw,60px))}
 .backhome{margin-left:calc((100% - min(680px,100vw - 40px))/2)}
+/* back to home: left edge lines up with each page's content boxes */
+.backhome{margin-left:0}
+.page-sponsors .backhome{margin-left:calc((100% - min(900px,100%))/2)}
+.page-news .backhome{margin-left:calc((100% - min(520px,100%))/2)}
+.page-faq .backhome{margin-left:calc((100% - min(860px,100%))/2)}
