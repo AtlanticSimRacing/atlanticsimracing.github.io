@@ -1660,3 +1660,5 @@ main.about-us{overflow-x:clip}
 .page-sponsors .backhome{margin-left:calc((100% - min(900px,100%))/2)}
 .page-news .backhome{margin-left:calc((100% - min(520px,100%))/2)}
 .page-faq .backhome{margin-left:calc((100% - min(860px,100%))/2)}
+#partners .sp-card.open .sp-in{text-align:left}
+#partners .sp-card.open>.sp-link{align-self:flex-start;margin:14px 0 0}
