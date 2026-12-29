@@ -1627,3 +1627,5 @@ main.about-us{overflow-x:clip}
 .md-card h3{margin:12px 0 22px}
 .md-go{color:var(--cyan);font-size:.95rem;letter-spacing:.04em;transition:color .2s}
 .md-card:hover .md-go{color:#fff}
+.md-go{display:inline-block;white-space:nowrap;color:#001018;background:var(--cyan);padding:10px 23px;border-radius:999px;font-weight:600;font-size:1rem;letter-spacing:0;transition:color .2s}
+.md-go:hover,.md-card:hover .md-go{color:#fff}
